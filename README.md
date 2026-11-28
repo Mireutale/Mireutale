@@ -27,6 +27,7 @@ fontSize: 40
 - 호기심 많은 개발자
 - 고민하고, 문제를 탐구하는 것을 좋아하는 사람
 - Email: mireutale@gmail.com
+- Portfolio: [mireutale.github.io](https://mireutale.github.io/)
 
 <!-- Open Source -->
 ## 🤝 Open Source
@@ -43,20 +44,23 @@ fontSize: 40
 <!-- Project -->
 ## 🗂️ Projects
 ### [Fruition](https://github.com/FruitionKR) · AI Agent 지식 워크스페이스
-- 2026.04 ~ 현재 · AI·SW 마에스트로 17기 · 3인 팀 팀장
-- 🌐 [fruition.wiki](https://fruition.wiki/)
-- 문서를 올리면 AI가 핵심 개념과 관계를 뽑아 원문 출처가 연결된 LLM Wiki로 쌓아 주는 웹 SaaS
-- 📝 소프트웨어 저작권 등록 (2026.10) · 임시 특허 출원 (2026.11) · 베타 테스트 진행
-- AWS EKS 기반 MSA 아키텍처 설계 (Spring Boot · Kafka · Redis · PostgreSQL · S3)
-- Terraform IaC, GitHub Actions CI/CD·모니터링 구축
-- Next.js 프론트엔드·UI/UX 구현
-- Notion 가져오기 구현: 내보내기 zip을 폴더 구조·본문·이미지·표·PDF째 옮기고 Wiki 편입까지 연결
-- 문제 정의·기획, 일정·배포 관리, 1주 단위 스프린트·회고, FE·BE·AI 간 연동 조율, 실사용자 유치와 피드백 반영
+- AI·SW 마에스트로 17기, 3인 팀 팀장
+- 문서를 올리면 AI가 핵심 개념과 관계를 뽑아 원문 출처가 연결된 LLM Wiki로 정리하는 지식 워크스페이스
+- 웹 SaaS([fruition.wiki](https://fruition.wiki/))를 구축하고 베타 테스트 진행. AWS 운영 환경은 2026.11.15 삭제했고, 2026.11.18부터 로그인 없는 로컬 macOS 앱으로 전환해 개발 중
+- 📝 소프트웨어 저작권 등록 (2026.10), 임시 특허 출원 (2026.11)
+- 웹 SaaS 개발 당시 AWS EKS 기반 MSA 아키텍처를 설계하고 Terraform IaC, GitHub Actions CI/CD와 모니터링 구축 (Spring Boot, Kafka, Redis, PostgreSQL, S3)
+  - 로컬 머신 한 대에서 모의 LLM과 k6로 모놀리스와 MSA에 같은 부하를 보내 비교
+  - AI 요청 폭주 조건(AI 100 VU + 일반 API 20 VU)에서 인증 응답 중앙값 **9,981ms → 7.15ms**, 일반 API 실패율 <strong>26.45% → 16.67%</strong>로 감소했지만 실패는 남음
+  - 10분 이상의 AI 작업 30건 동시 요청: 모놀리스는 22건 접수 후 모두 실패, MSA는 30건 모두 접수한 뒤 워커 6대가 차례로 처리해 작업 실패 0건
+- Next.js 프론트엔드와 UI/UX 구현
+- Notion 가져오기 구현: 내보내기 zip의 폴더 구조와 본문, 이미지, 표, PDF를 옮기고 Wiki 편입까지 연결
+- 기획과 일정, 배포를 관리하고 1주 단위 스프린트와 회고 진행. FE/BE/AI 간 연동을 조율하고 실사용자 피드백 반영
 - AI Native 개발 환경 구성: 팀 공통 규칙과 프로젝트 맥락을 문서화하고 반복 작업을 스킬로 만들어, 모든 팀원의 AI가 같은 기준으로 작업하도록 구성
 - 현업 멘토링 피드백을 기능 우선순위와 설계에 반영
+- 8개월간 팀장으로서 각자 역할에 집중할 환경을 고민하고, 작업 의존성과 개발 속도를 고려해 마일스톤을 계획하며 함께 지킬 그라운드 룰을 정함
 
 ### [Pilltip](https://github.com/PillTipKR/Pilltip) · 개인맞춤 AI 안심복약 솔루션
-- 2025.03 ~ 2025.12 · 졸업과제 · 4인 팀
+- 2025.03 ~ 2025.12 · 졸업과제 · 4인 팀(개발 3, 디자인 1)
 - 🎬 [서비스 시연 영상](https://youtu.be/IpjfK8htpEg)
 - 복약 이력과 건강 상태를 바탕으로 개인맞춤 DUR 검사, AI 복약 가이드·알림, 디지털 문진, 약물 정보 조회를 제공하는 Android 앱
 - Spring Boot 서버 개발 (Java 17 · Spring Boot 3.4 · MySQL · Elasticsearch · Redis)
@@ -69,11 +73,12 @@ fontSize: 40
 
 ### [분산 동시성 스트레스 테스트](https://github.com/Mireutale/java-Distributed-Concurrency-Stress-Test)
 - 2025.11 · 우아한테크코스 8기 프리코스 오픈미션 · 개인 프로젝트
-- 과부하 상태의 서버는 어떻게 해야 안전하게 요청을 처리할 수 있을까?. 
+- 과부하 상태의 서버는 어떻게 해야 안전하게 요청을 처리할 수 있을까?
   - 로드밸런서·서버 3대·우선순위 큐를 직접 만들고 k6로 부하를 걸어 확인한 실험
 - 라운드로빈 로드밸런서(WebFlux)를 두어 서버 3대가 공유 PostgreSQL에 접근하는 구조, 우선순위 큐와 최대 동시 처리 수로 요청 제어
 - 부하를 10배씩 늘리며 한계 지점 측정 후, 과부하 여부에 따라 동시 처리 수를 적응형으로 제어하도록 구성하여 실패율 감소를 확인
-  - 초당 2,000건 수강신청: 실패율 **20.8% → 0%**, p95 응답 **11.7s → 462ms**
+  - 60초 동안 초당 2,000건 수강신청: 고정 동시성 대비 적응형 동시성에서 실패율 **20.79% → 0%**, p95 응답 **11.71s → 462ms**
+  - 초당 1만 건에서는 큐 용량과 동시 처리 수를 늘려도 실패율이 <strong>77.84%</strong>로 남아, 더 큰 부하에서는 처리 역량과 유입량을 함께 조절할 필요가 있었음
 - Java 21 · Spring Boot 3.2 · JPA · PostgreSQL · Docker · k6
 
 ### [당근마켓 API 리버싱](https://github.com/Mireutale/Project_API)
@@ -103,7 +108,8 @@ fontSize: 40
 <!-- Experience -->
 ## 💼 Experience
 ### AI·SW 마에스트로
-- 2026.04 ~ 현재 · 서울 센터 17기 연수생 · 3인 팀 팀장
+- 2026.04 ~ 2026.11 · 서울 센터 17기 연수생 · 3인 팀 팀장
+- 2026.11.14 최종발표 완료
 - 현업 전문가 정규·자유 멘토링 참여
   - 서비스 기획과 MVP 범위 설정, 소프트웨어 개발 방법론
   - 백엔드 아키텍처 설계와 시스템 안정화, Agentic AI 활용 방식
