@@ -211,5 +211,5 @@ fontSize: 40
 
 ## 🧩 Problem Solving
 <div align="center">
-  <img src="https://mazassumnida.wtf/api/v2/generate_badge?boj=priaselay">
+  <img src="https://mazassumnida.wtf/api/v2/generate_badge?boj=mireutale">
 </div>
